@@ -1,0 +1,212 @@
+/* ===========================================================
+   QuickBite Design Tokens
+   -----------------------------------------------------------
+   Color palette:
+   --tangerine   : primary brand color (buttons, links, accents)
+   --tangerine-dark : hover state for primary color
+   --charcoal    : main text / dark backgrounds
+   --cream       : page background
+   --sage        : secondary accent (fresh / healthy cues)
+   --gray        : muted text
+   =========================================================== */
+
+:root {
+  --tangerine: #ff6b35;
+  --tangerine-dark: #e8551f;
+  --charcoal: #2d2a26;
+  --cream: #fffaf3;
+  --sage: #4c9a7d;
+  --gray: #767068;
+  --border: #ece4d8;
+  --white: #ffffff;
+
+  --font-display: "Fredoka", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+
+  --shadow-sm: 0 2px 8px rgba(45, 42, 38, 0.06);
+  --shadow-md: 0 8px 24px rgba(45, 42, 38, 0.1);
+  --shadow-lg: 0 16px 40px rgba(45, 42, 38, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--charcoal);
+  background-color: var(--cream);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Section spacing used across every page for consistent rhythm */
+.section {
+  padding: 80px 0;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 48px;
+}
+
+.section-heading .eyebrow {
+  color: var(--tangerine);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.section-heading h2 {
+  font-size: 2.2rem;
+  margin: 8px 0 12px;
+}
+
+.section-heading p {
+  color: var(--gray);
+  font-size: 1.05rem;
+}
+
+/* Shared button styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 30px;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--tangerine);
+  color: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  background-color: var(--tangerine-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--charcoal);
+  border: 2px solid var(--charcoal);
+}
+
+.btn-outline:hover {
+  background-color: var(--charcoal);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Simple fade-up animation reused on multiple sections */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.6s ease both;
+}
+
+/* Page-level heading used on About / Contact / Menu pages */
+.page-hero {
+  background-color: var(--charcoal);
+  color: var(--white);
+  padding: 90px 0 60px;
+  text-align: center;
+}
+
+.page-hero h1 {
+  font-size: 2.6rem;
+  margin-bottom: 12px;
+}
+
+.page-hero p {
+  color: #d8d2c8;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 56px 0;
+  }
+
+  .section-heading h2 {
+    font-size: 1.7rem;
+  }
+
+  .page-hero h1 {
+    font-size: 2rem;
+  }
+}

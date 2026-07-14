@@ -1,0 +1,215 @@
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* ---------- Cart Items ---------- */
+.cart-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 70px 1.4fr auto 70px 32px;
+  align-items: center;
+  gap: 18px;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  transition: box-shadow 0.2s ease;
+}
+
+.cart-item:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.cart-item-image {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.cart-item-info h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.cart-item-price {
+  color: var(--gray);
+  font-size: 0.85rem;
+}
+
+.cart-item-quantity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--cream);
+  border-radius: 100px;
+  padding: 6px 10px;
+}
+
+.cart-item-quantity button {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  transition: background-color 0.2s ease;
+}
+
+.cart-item-quantity button:hover {
+  background-color: var(--tangerine);
+  color: var(--white);
+  border-color: var(--tangerine);
+}
+
+.cart-item-quantity span {
+  min-width: 18px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.cart-item-subtotal {
+  font-weight: 600;
+  font-family: var(--font-display);
+  color: var(--tangerine-dark);
+  text-align: right;
+}
+
+.cart-item-remove {
+  background: transparent;
+  color: var(--gray);
+  font-size: 1rem;
+  transition: color 0.2s ease;
+}
+
+.cart-item-remove:hover {
+  color: #d64545;
+}
+
+/* ---------- Order Summary (receipt / ticket look) ---------- */
+.order-summary {
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+  padding: 28px 26px;
+  position: sticky;
+  top: 96px;
+  box-shadow: var(--shadow-sm);
+
+  /* Dashed edge + notch cut-outs give it the feel of an order ticket */
+  border: 1px dashed var(--border);
+  background-image: radial-gradient(circle at 0 50%, var(--cream) 8px, transparent 9px),
+    radial-gradient(circle at 100% 50%, var(--cream) 8px, transparent 9px);
+  background-position: left 40%, right 40%;
+  background-repeat: no-repeat;
+}
+
+.order-summary h3 {
+  margin-bottom: 20px;
+  font-size: 1.15rem;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  color: var(--gray);
+  margin-bottom: 12px;
+}
+
+.summary-divider {
+  border-top: 1px dashed var(--border);
+  margin: 16px 0;
+}
+
+.summary-total {
+  color: var(--charcoal);
+  font-weight: 700;
+  font-size: 1.15rem;
+  font-family: var(--font-display);
+  margin-bottom: 22px;
+}
+
+.checkout-note {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--gray);
+  margin-top: 12px;
+}
+
+/* ---------- Empty Cart ---------- */
+.empty-cart {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.empty-cart-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.empty-cart h3 {
+  margin-bottom: 8px;
+}
+
+.empty-cart p {
+  color: var(--gray);
+  margin-bottom: 24px;
+}
+
+@media (max-width: 860px) {
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-item {
+    grid-template-columns: 56px 1fr;
+    grid-template-areas:
+      "image info"
+      "quantity quantity"
+      "subtotal remove";
+    row-gap: 12px;
+  }
+
+  .cart-item-image {
+    grid-area: image;
+    width: 56px;
+    height: 56px;
+  }
+
+  .cart-item-info {
+    grid-area: info;
+  }
+
+  .cart-item-quantity {
+    grid-area: quantity;
+    justify-self: start;
+  }
+
+  .cart-item-subtotal {
+    grid-area: subtotal;
+    text-align: left;
+  }
+
+  .cart-item-remove {
+    grid-area: remove;
+    justify-self: end;
+  }
+
+  .order-summary {
+    position: static;
+  }
+}
